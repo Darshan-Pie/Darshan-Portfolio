@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring, Variants } from 'framer-motion';
 import { 
   Github, Linkedin, Mail, ExternalLink, 
   Car, Box, Database, ChevronDown, Target, Download, ArrowUp
@@ -48,11 +48,17 @@ const projects = [
 ];
 
 // --- ANIMATIONS ---
-const fadeInUp = {
+const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
+  visible: { 
+    opacity: 1, 
+    y: 0, 
+    transition: { 
+      duration: 0.8, 
+      ease: "easeOut" // TypeScript now knows this is a valid Easing type
+    } 
+  }
 };
-
 export default function StoryPortfolio() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
